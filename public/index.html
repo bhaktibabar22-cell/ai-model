@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <meta name="description" content="A friendly AI study assistant for understanding class topics, programming, and exam preparation.">
+    <title>Studywise — Student AI Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#home" aria-label="Studywise home">
+          <span class="brand-mark" aria-hidden="true">s</span>
+          <span>studywise<span class="brand-dot">.</span></span>
+        </a>
+        <p class="nav-label">Workspace</p>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#home" data-view="home"><span class="nav-icon">⌂</span>Home</a>
+          <a class="nav-link" href="#assistant" data-view="assistant"><span class="nav-icon">✳</span>AI Assistant<span class="nav-badge">AI</span></a>
+          <a class="nav-link" href="#notes" data-view="notes"><span class="nav-icon">▤</span>Study Notes</a>
+          <a class="nav-link" href="#programming" data-view="programming"><span class="nav-icon">&lt;/&gt;</span>Programming Help</a>
+          <a class="nav-link" href="#about" data-view="about"><span class="nav-icon">ⓘ</span>About</a>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-tip">
+          <div class="tip-icon">✦</div>
+          <p class="tip-title">Small steps add up.</p>
+          <p class="tip-copy">Ask questions, explore ideas, and learn at your own pace.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">A</div>
+          <div><strong>Alex Student</strong><span>My study space</span></div>
+          <span class="profile-menu" aria-hidden="true">···</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="page-label">Home</strong></div>
+          <div class="topbar-right"><span class="today-label" id="today-label"></span><span class="top-avatar">A</span></div>
+        </header>
+
+        <section class="view active-view" id="home-view" aria-labelledby="welcome-title">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span>YOUR LEARNING SPACE</p>
+              <h1 id="welcome-title">Make today a <span>good study day.</span></h1>
+              <p class="welcome-copy">A little clarity can make a big difference. What are you learning today?</p>
+            </div>
+            <div class="welcome-illustration" aria-hidden="true">
+              <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+              <span class="illustration-book">✦</span><span class="illustration-spark">✧</span>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <button class="feature-card assistant-card" data-go="assistant">
+              <span class="card-icon purple-icon">✳</span><span class="card-arrow">↗</span>
+              <span class="card-tag">YOUR STUDY BUDDY</span>
+              <strong>Student AI<br>Assistant</strong>
+              <span class="card-description">Get clear explanations for the things you’re learning.</span>
+              <span class="card-link">Ask a question <span>→</span></span>
+              <span class="card-decoration"></span>
+            </button>
+            <button class="feature-card notes-card" data-go="notes">
+              <span class="card-icon blue-icon">▤</span><span class="card-arrow">↗</span>
+              <span class="card-tag">STAY ON TRACK</span>
+              <strong>Study<br>Notes</strong>
+              <span class="card-description">Turn a tricky topic into easy-to-review notes.</span>
+              <span class="card-link">Make some notes <span>→</span></span>
+              <span class="card-decoration"></span>
+            </button>
+            <button class="feature-card coding-card" data-go="programming">
+              <span class="card-icon peach-icon">&lt;/&gt;</span><span class="card-arrow">↗</span>
+              <span class="card-tag">LEARN BY DOING</span>
+              <strong>Programming<br>Help</strong>
+              <span class="card-description">Understand code and build confidence one step at a time.</span>
+              <span class="card-link">Explore a question <span>→</span></span>
+              <span class="card-decoration"></span>
+            </button>
+          </div>
+
+          <div class="lower-grid">
+            <section class="panel quick-panel">
+              <div class="section-heading"><div><p class="eyebrow">JUMP RIGHT IN</p><h2>What can I help with?</h2></div><span class="heading-spark">✧</span></div>
+              <div class="quick-actions">
+                <button class="quick-action" data-prompt="Explain this topic in simple language: "><span class="action-icon lilac">✳</span><span><strong>Understand a topic</strong><small>Break down something tricky</small></span><span class="action-chevron">→</span></button>
+                <button class="quick-action" data-prompt="Create short study notes about: "><span class="action-icon sky">▤</span><span><strong>Prepare study notes</strong><small>Review the important ideas</small></span><span class="action-chevron">→</span></button>
+                <button class="quick-action" data-prompt="Help me solve this programming question step by step: "><span class="action-icon peach">⌘</span><span><strong>Get programming help</strong><small>Learn how the code works</small></span><span class="action-chevron">→</span></button>
+                <button class="quick-action" data-prompt="Help me plan and understand this assignment. Explain the steps without doing the learning for me: "><span class="action-icon lilac">✎</span><span><strong>Assignment guidance</strong><small>Break a project into clear steps</small></span><span class="action-chevron">→</span></button>
+                <button class="quick-action" data-prompt="Help me prepare for an exam on this topic. Give me a focused revision guide and practice questions: "><span class="action-icon sky">◎</span><span><strong>Exam preparation</strong><small>Review concepts and practice</small></span><span class="action-chevron">→</span></button>
+              </div>
+            </section>
+            <section class="panel subjects-panel">
+              <div class="section-heading"><div><p class="eyebrow">A LITTLE OF EVERYTHING</p><h2>Your subjects</h2></div><span class="subject-count" id="subject-count">04</span></div>
+              <div class="subject-list" id="subject-list"></div>
+            </section>
+          </div>
+          <p class="disclaimer"><span>ⓘ</span> AI responses may contain mistakes. Please verify important academic information.</p>
+        </section>
+
+        <section class="view" id="assistant-view" aria-labelledby="assistant-title">
+          <div class="page-intro"><p class="eyebrow"><span class="eyebrow-line"></span>HERE TO HELP YOU LEARN</p><h1 id="assistant-title">Your AI study buddy<span class="title-period">.</span></h1><p>Ask a question, explore a new idea, or get unstuck on a problem.</p></div>
+          <div class="chat-layout">
+            <section class="chat-panel" aria-label="AI conversation">
+              <div class="chat-header"><div class="assistant-identity"><span class="assistant-avatar">✳</span><span><strong>Studywise Assistant</strong><small><span class="online-dot"></span> Ready to help you learn</small></span></div><button class="clear-button" id="clear-chat" title="Clear conversation"><span>↻</span> Clear chat</button></div>
+              <div class="chat-messages" id="chat-messages" aria-live="polite">
+                <div class="welcome-message">
+                  <div class="welcome-message-icon">✦</div>
+                  <h2>Hi Alex, what are you curious about?</h2>
+                  <p>I can explain concepts, help with code, and make revision easier.</p>
+                  <div class="suggestion-list">
+                    <button class="suggestion" data-prompt="Explain DBMS in simple language">Explain DBMS simply <span>↗</span></button>
+                    <button class="suggestion" data-prompt="Give me a 5-mark answer about photosynthesis">Practice a 5-mark answer <span>↗</span></button>
+                    <button class="suggestion" data-prompt="Show me a beginner-friendly Python example of a for loop">Learn a Python concept <span>↗</span></button>
+                  </div>
+                </div>
+              </div>
+              <form class="chat-composer" id="chat-form">
+                <label class="sr-only" for="chat-input">Your question</label>
+                <textarea id="chat-input" rows="1" maxlength="2000" placeholder="Ask anything you’re learning..." required></textarea>
+                <div class="composer-footer"><span class="composer-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift + Enter</kbd> for a new line</span><span class="composer-actions"><span class="char-count" id="char-count">0 / 2000</span><button class="send-button" id="send-button" type="submit" aria-label="Send message">↑</button></span></div>
+              </form>
+            </section>
+            <aside class="chat-side">
+              <section class="side-card help-card"><span class="side-card-icon">✧</span><h3>Try asking for...</h3><button data-prompt="Explain this topic in simple language: ">A simple explanation <span>→</span></button><button data-prompt="Give me a 2-mark answer about ">A quick 2-mark answer <span>→</span></button><button data-prompt="Give me a 5-mark answer about ">A detailed 5-mark answer <span>→</span></button><button data-prompt="Give me a 10-mark answer about ">A full 10-mark answer <span>→</span></button><button data-prompt="Explain this with a practical example: ">An example <span>→</span></button></section>
+              <section class="side-card privacy-card"><span class="privacy-lock">⌑</span><div><strong>Your chat stays here</strong><p>Conversation history is kept in this tab only and is cleared when you refresh or clear the chat.</p></div></section>
+            </aside>
+          </div>
+          <p class="disclaimer"><span>ⓘ</span> AI responses may contain mistakes. Please verify important academic information.</p>
+        </section>
+
+        <section class="view" id="notes-view" aria-labelledby="notes-title">
+          <div class="page-intro"><p class="eyebrow"><span class="eyebrow-line"></span>MAKE IT MAKE SENSE</p><h1 id="notes-title">Study notes<span class="title-period">.</span></h1><p>Turn your questions into simple notes you can come back to.</p></div>
+          <div class="content-grid">
+            <section class="panel notes-builder"><span class="large-soft-icon">▤</span><p class="eyebrow">START WITH A QUESTION</p><h2>What topic are you studying?</h2><p>Tell the assistant what you’re learning and ask for short, clear notes.</p><div class="category-chips" id="study-categories"></div><button class="primary-button" data-prompt="Create short study notes about: ">Create notes <span>→</span></button></section>
+            <section class="panel sample-notes"><div class="section-heading"><div><p class="eyebrow">SAMPLE REFERENCE</p><h2>Notes to get you started</h2></div></div><div id="sample-notes"></div></section>
+          </div>
+          <p class="disclaimer"><span>ⓘ</span> AI responses may contain mistakes. Please verify important academic information.</p>
+        </section>
+
+        <section class="view" id="programming-view" aria-labelledby="programming-title">
+          <div class="page-intro"><p class="eyebrow"><span class="eyebrow-line"></span>ONE LINE AT A TIME</p><h1 id="programming-title">Programming help<span class="title-period">.</span></h1><p>Beginner-friendly explanations and examples for your next coding question.</p></div>
+          <section class="panel language-panel"><div class="section-heading"><div><p class="eyebrow">PICK A STARTING POINT</p><h2>What are you working with?</h2></div><span class="code-mark">&lt;/&gt;</span></div><div class="language-grid"><button data-prompt="Explain a Python concept with a beginner-friendly example: "><span>🐍</span>Python <small>Beginner friendly</small></button><button data-prompt="Explain a Java concept with a beginner-friendly example: "><span>☕</span>Java <small>Learn the basics</small></button><button data-prompt="Explain a C programming concept with a beginner-friendly example: "><span>◉</span>C <small>Build foundations</small></button><button data-prompt="Help me understand this HTML question: "><span class="language-html">5</span>HTML <small>Structure a page</small></button><button data-prompt="Help me understand this CSS question: "><span class="language-css">✳</span>CSS <small>Style a page</small></button><button data-prompt="Explain a JavaScript concept with a beginner-friendly example: "><span class="language-js">JS</span>JavaScript <small>Make pages interactive</small></button><button data-prompt="Explain this SQL query or database question step by step: "><span class="language-sql">⌕</span>SQL <small>Work with data</small></button><button data-prompt="Explain this DBMS concept in simple language: "><span class="language-db">▦</span>DBMS <small>Understand databases</small></button></div></section>
+          <section class="panel coding-tip"><span class="tip-icon-small">✦</span><div><strong>Good questions get useful help.</strong><p>Include your language, what you expected, and what happened. Ask for a step-by-step explanation if you’re learning.</p></div><button class="primary-button" data-go="assistant">Ask a question <span>→</span></button></section>
+          <p class="disclaimer"><span>ⓘ</span> AI responses may contain mistakes. Please verify important academic information.</p>
+        </section>
+
+        <section class="view" id="about-view" aria-labelledby="about-title">
+          <div class="page-intro"><p class="eyebrow"><span class="eyebrow-line"></span>LEARN WITH CONFIDENCE</p><h1 id="about-title">A little help goes a long way<span class="title-period">.</span></h1><p>Studywise is a simple learning companion built to make asking questions easier.</p></div>
+          <div class="about-grid"><section class="panel about-main"><span class="large-soft-icon">✳</span><p class="eyebrow">BUILT FOR LEARNING</p><h2>Understand the why, not just the answer.</h2><p>Use the assistant to untangle a hard concept, practice an exam-style response, or understand a piece of code. It aims to explain ideas in approachable language and help you learn at your own pace.</p><div class="about-points"><span>✓ Beginner-friendly explanations</span><span>✓ Study and programming support</span><span>✓ No account needed for this demo</span></div></section><section class="panel about-note"><span class="note-label">A NOTE ON AI</span><h2>Think of it as a study companion.</h2><p>AI can make mistakes and may not know about the latest information. Check important facts with your teacher, course materials, or trusted references. Don’t include private information in your questions.</p><div class="about-disclaimer">AI responses may contain mistakes. Please verify important academic information.</div></section></div>
+        </section>
+      </main>
+    </div>
+    <div class="mobile-overlay" id="mobile-overlay"></div>
+  </body>
+</html>

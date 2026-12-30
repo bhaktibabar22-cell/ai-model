@@ -1,0 +1,32 @@
+{
+  "student": {
+    "name": "Alex",
+    "course": "Your study space",
+    "note": "Sample profile for demonstration only"
+  },
+  "subjects": ["Computer Science", "Mathematics", "Physics", "English"],
+  "studyCategories": [
+    { "title": "Quick concepts", "description": "Understand a topic in simple language", "prompt": "Explain " },
+    { "title": "Exam answers", "description": "Practice 2, 5, and 10-mark answers", "prompt": "Give me a 5-mark answer about " },
+    { "title": "Short notes", "description": "Review key ideas before class", "prompt": "Create short study notes about " },
+    { "title": "Learn by example", "description": "Connect ideas to practical examples", "prompt": "Explain with an example: " }
+  ],
+  "sampleQuestions": [
+    "Explain DBMS in simple language",
+    "What is a Python list? Show a small example",
+    "Give me a 5-mark answer about photosynthesis",
+    "Create short notes on the water cycle"
+  ],
+  "exampleNotes": [
+    {
+      "subject": "Computer Science",
+      "title": "Database basics",
+      "content": "A database stores information in an organized way. A DBMS is software that helps people create, read, update, and manage that information."
+    },
+    {
+      "subject": "Study skills",
+      "title": "Active recall",
+      "content": "Try to remember an idea before looking at your notes. Then check what you missed and practice again later."
+    }
+  ]
+}
